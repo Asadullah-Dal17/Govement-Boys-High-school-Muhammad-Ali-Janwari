@@ -518,6 +518,11 @@ nav.links a.btn::after {
     transition: var(--transition);
 }
 
+.menu-btn.is-active {
+    background: var(--btn);
+    color: var(--on-btn);
+}
+
 @media (max-width: 960px) {
     .menu-btn {
         display: inline-flex;
@@ -2714,6 +2719,12 @@ footer {
     gap: 4px;
 }
 
+.foot-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
 .foot-motto {
     font-size: 22px;
     font-weight: 700;
@@ -2781,6 +2792,995 @@ footer {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================================================
+   Comprehensive Mobile Optimization (Smartphones & Tablets <= 768px & <= 400px)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    /* Global & Typography */
+    body {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .wrap {
+        padding-inline: 16px;
+    }
+
+    section {
+        padding-block: 44px;
+    }
+
+    .head {
+        margin-bottom: 24px;
+    }
+
+    .head h2 {
+        font-size: clamp(1.6rem, 6.2vw, 2.1rem);
+        line-height: 1.18;
+    }
+
+    .head p {
+        font-size: 14.5px;
+        margin-top: 6px;
+    }
+
+    .eyebrow {
+        font-size: 11px;
+        padding: 4px 10px;
+        margin-bottom: 8px;
+        gap: 6px;
+    }
+
+    .eyebrow .ico {
+        width: 14px;
+        height: 14px;
+    }
+
+    /* Header & Navigation Fixes */
+    header.top {
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav {
+        min-height: 56px;
+        gap: 8px;
+    }
+
+    .brand {
+        gap: 10px;
+        min-width: 0;
+        flex: 1;
+    }
+
+    .crest {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+    }
+
+    .crest svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .brand-text {
+        min-width: 0;
+        flex: 1;
+        overflow: hidden;
+    }
+
+    .brand-text b {
+        font-size: 13.5px;
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+        max-width: calc(100vw - 170px);
+    }
+
+    .brand-text small {
+        font-size: 9.5px;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+    }
+
+    .nav-actions {
+        gap: 6px;
+        flex: none;
+    }
+
+    .theme-btn {
+        width: 34px;
+        height: 34px;
+    }
+
+    .theme-btn svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .menu-btn {
+        padding: 7px 11px;
+        font-size: 12.5px;
+        gap: 4px;
+        border-radius: 8px;
+    }
+
+    .menu-btn svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    nav.links {
+        padding: 10px 16px 22px;
+        max-height: calc(100vh - 60px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        z-index: 60;
+    }
+
+    nav.links a {
+        padding: 12px 4px;
+        font-size: 15px;
+    }
+
+    nav.links a.btn {
+        margin-top: 12px;
+        padding: 11px;
+    }
+
+    /* Hero Section */
+    .hero {
+        padding-block: 24px 0;
+    }
+
+    .hero-in {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding-bottom: 28px;
+    }
+
+    .hero-badge {
+        font-size: 11px;
+        padding: 4px 10px;
+        margin-bottom: 10px;
+        gap: 6px;
+    }
+
+    .hero h1 {
+        font-size: clamp(1.8rem, 7.2vw, 2.4rem);
+        line-height: 1.14;
+        letter-spacing: -0.01em;
+    }
+
+    .hero .lead {
+        font-size: 14.5px;
+        margin-top: 10px;
+        line-height: 1.55;
+    }
+
+    .cta {
+        gap: 8px;
+        margin-top: 18px;
+    }
+
+    .cta .btn {
+        padding: 10px 18px;
+        font-size: 13.5px;
+    }
+
+    .chips {
+        gap: 6px;
+        margin-top: 16px;
+    }
+
+    .chips li {
+        font-size: 11.5px;
+        padding: 4px 10px;
+    }
+
+    .arch-wrapper {
+        width: min(100%, 280px);
+        margin-inline: auto;
+    }
+
+    .arch {
+        border-radius: 140px 140px 20px 20px;
+        box-shadow: var(--shadow-md), 0 0 0 4px var(--surface), 0 0 0 6px var(--tint);
+    }
+
+    .arch-tag {
+        bottom: 10px;
+        font-size: 11px;
+        padding: 4px 12px;
+    }
+
+    .wave {
+        height: 28px;
+    }
+
+    /* Sindhi Band */
+    .sindhi-in {
+        padding-block: 26px;
+        gap: 14px;
+        grid-template-columns: 1fr;
+    }
+
+    .sindhi-in .big {
+        font-size: clamp(1.4rem, 5vw, 1.85rem);
+        line-height: 1.4;
+    }
+
+    .sindhi-in .small {
+        font-size: 14.5px;
+        margin-top: 6px;
+    }
+
+    .sindhi-in .en {
+        font-size: 13px;
+        padding-left: 12px;
+        border-left-width: 3px;
+        line-height: 1.55;
+    }
+
+    .zig {
+        height: 10px;
+    }
+
+    /* About Section & Milestones */
+    .split {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .prose {
+        font-size: 14.5px;
+    }
+
+    .callout {
+        margin-top: 16px;
+        padding: 14px 16px;
+        font-size: 15.5px;
+        border-radius: 14px;
+    }
+
+    .stage {
+        grid-template-columns: 44px 1fr;
+        gap: 12px;
+        padding-bottom: 20px;
+    }
+
+    .stage .ic {
+        width: 44px;
+        height: 44px;
+        box-shadow: 0 0 0 4px var(--surface);
+    }
+
+    .stage .ic svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .stage::before {
+        left: 21px;
+        top: 48px;
+    }
+
+    .stage h3 {
+        font-size: 16.5px;
+    }
+
+    .stage p {
+        font-size: 13px;
+    }
+
+    /* Why Choose Us */
+    .why {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .tile {
+        padding: 18px 16px;
+        border-radius: 16px;
+    }
+
+    .tile .ic {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+    .tile .ic svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .tile h3 {
+        font-size: 16.5px;
+    }
+
+    .tile p {
+        font-size: 13px;
+        margin-top: 4px;
+    }
+
+    /* Headmaster Message */
+    .msg {
+        grid-template-columns: 1fr;
+        padding: 20px 16px;
+        border-radius: 18px;
+        gap: 18px;
+    }
+
+    .portrait {
+        max-width: 160px;
+        border-radius: 80px 80px 16px 16px;
+        border-width: 3px;
+    }
+
+    .hm-fallback {
+        padding: 14px;
+        gap: 6px;
+    }
+
+    .hm-fallback svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    .hm-fallback span {
+        font-size: 14px;
+    }
+
+    .msg blockquote {
+        font-size: clamp(1.1rem, 4vw, 1.4rem);
+        line-height: 1.35;
+    }
+
+    .msg cite {
+        margin-top: 12px;
+        font-size: 14.5px;
+    }
+
+    .msg cite span {
+        font-size: 12.5px;
+    }
+
+    .msg .sd {
+        margin-top: 12px;
+        padding-top: 10px;
+        font-size: 14px;
+    }
+
+    /* Faculty Section */
+    .faculty-filter-bar {
+        margin-bottom: 16px;
+        gap: 10px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .faculty-pills {
+        width: 100%;
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .faculty-pill {
+        padding: 6px 12px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .faculty-count-badge {
+        font-size: 11px;
+        padding: 4px 10px;
+    }
+
+    .faculty-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .teacher-card {
+        padding: 16px 14px;
+        border-radius: 16px;
+    }
+
+    .teacher-avatar-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+    }
+
+    .teacher-initials {
+        font-size: 18px;
+    }
+
+    .cadre-badge {
+        font-size: 10px;
+        padding: 3px 8px;
+    }
+
+    .teacher-name {
+        font-size: 16px;
+    }
+
+    .teacher-role {
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+
+    .teacher-subjects {
+        padding: 7px 10px;
+        font-size: 11.5px;
+    }
+
+    .teacher-footer {
+        margin-top: 8px;
+        padding-top: 8px;
+        font-size: 11px;
+    }
+
+    /* Staffing Analytics Card */
+    .staffing-analytics-card {
+        margin-top: 22px;
+        padding: 18px 14px;
+        border-radius: 16px;
+    }
+
+    .analytics-header {
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .analytics-title-group {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .analytics-title-group h3 {
+        font-size: clamp(1.25rem, 4.8vw, 1.55rem);
+    }
+
+    .analytics-lead {
+        font-size: 13px;
+        margin-top: 4px;
+    }
+
+    .analytics-growth-pill {
+        width: 100%;
+        padding: 10px 14px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 12px;
+    }
+
+    .growth-val {
+        font-size: 26px;
+    }
+
+    .growth-sub {
+        font-size: 11.5px;
+        margin-top: 0;
+    }
+
+    .ratio-metrics-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .stat-tile {
+        padding: 12px 14px;
+        border-radius: 12px;
+    }
+
+    .stat-number {
+        font-size: 24px;
+    }
+
+    .stat-label {
+        font-size: 12.5px;
+    }
+
+    .stat-foot {
+        font-size: 11px;
+        margin-top: 2px;
+    }
+
+    .ratio-progress-box {
+        padding: 12px 14px;
+        border-radius: 12px;
+        margin-bottom: 14px;
+    }
+
+    .progress-info-row {
+        font-size: 12px;
+        margin-bottom: 6px;
+    }
+
+    .ratio-percentage {
+        font-size: 11px;
+        padding: 2px 7px;
+    }
+
+    .progress-legend {
+        flex-direction: column;
+        gap: 4px;
+        font-size: 11px;
+        margin-top: 8px;
+    }
+
+    .institutional-callout {
+        padding: 14px 12px;
+        border-radius: 12px;
+        gap: 10px;
+        flex-direction: column;
+    }
+
+    .callout-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+    }
+
+    .callout-icon svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .callout-text h4 {
+        font-size: 14px;
+        margin-bottom: 3px;
+    }
+
+    .callout-text p {
+        font-size: 12.5px;
+        line-height: 1.5;
+    }
+
+    .callout-chips {
+        gap: 5px;
+        margin-top: 8px;
+    }
+
+    .callout-chips span {
+        font-size: 10px;
+        padding: 2px 7px;
+    }
+
+    /* Academics Section */
+    .levels {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .level {
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+
+    .level.m {
+        padding-block: 20px;
+    }
+
+    .level.h {
+        padding-block: 22px;
+    }
+
+    .level h3 {
+        font-size: 20px;
+        margin-top: 10px;
+    }
+
+    .level p {
+        font-size: 13.5px;
+    }
+
+    .level ul {
+        margin-top: 12px;
+        padding-top: 12px;
+        gap: 6px;
+        font-size: 13px;
+    }
+
+    /* Admissions Section */
+    .steps {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .step {
+        padding: 16px 14px;
+        border-radius: 14px;
+    }
+
+    .step::before {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+
+    .step h3 {
+        font-size: 16px;
+    }
+
+    .step p {
+        font-size: 13px;
+    }
+
+    .admit {
+        grid-template-columns: 1fr;
+        margin-top: 18px;
+        gap: 12px;
+    }
+
+    .docs {
+        padding: 18px 14px;
+        border-radius: 16px;
+    }
+
+    .docs h3 {
+        font-size: 17px;
+    }
+
+    .docs ul {
+        margin-top: 10px;
+        gap: 8px;
+    }
+
+    .docs li {
+        font-size: 13px;
+        gap: 8px;
+    }
+
+    .notice-sd {
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+
+    .notice-sd .big {
+        font-size: 22px;
+    }
+
+    .notice-sd .small {
+        font-size: 14px;
+    }
+
+    /* Notice Board & Downloads */
+    .note-card {
+        grid-template-columns: 1fr;
+        padding: 14px 14px;
+        border-radius: 14px;
+        gap: 8px;
+    }
+
+    .note-title {
+        font-size: 15px;
+    }
+
+    .note-desc {
+        font-size: 13px;
+    }
+
+    .dl-grid {
+        grid-template-columns: 1fr;
+        margin-top: 14px;
+        gap: 8px;
+    }
+
+    .dl-card {
+        padding: 12px 12px;
+        gap: 10px;
+        border-radius: 12px;
+    }
+
+    .dl-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .dl-icon svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .dl-title {
+        font-size: 13.5px;
+    }
+
+    .dl-sub {
+        font-size: 11.5px;
+    }
+
+    .dl-action {
+        font-size: 10.5px;
+        padding: 3px 8px;
+    }
+
+    /* Gallery */
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 120px;
+        gap: 8px;
+    }
+
+    .shot {
+        border-radius: 14px;
+    }
+
+    .shot.featured {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+
+    .shot figcaption {
+        font-size: 12px;
+        padding: 20px 10px 8px;
+    }
+
+    .placeholder-box {
+        padding: 10px;
+        gap: 4px;
+    }
+
+    .placeholder-ico {
+        width: 24px;
+        height: 24px;
+    }
+
+    .placeholder-caption {
+        font-size: 11.5px;
+    }
+
+    .placeholder-hint {
+        font-size: 10px;
+    }
+
+    /* Contact & Map HUD Card */
+    .cgrid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .contact-card {
+        padding: 18px 14px;
+        border-radius: 16px;
+    }
+
+    .contact-header {
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+    }
+
+    .contact-header h3 {
+        font-size: 18px;
+    }
+
+    .contact-rows {
+        gap: 10px;
+    }
+
+    .contact-row {
+        gap: 10px;
+        padding-bottom: 10px;
+    }
+
+    .contact-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+    }
+
+    .contact-icon svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .contact-label {
+        font-size: 10px;
+    }
+
+    .contact-value {
+        font-size: 13px;
+        gap: 6px;
+    }
+
+    .telemetry-coords {
+        font-size: 11.5px;
+    }
+
+    .copy-btn {
+        padding: 2px 8px;
+        font-size: 10px;
+    }
+
+    .contact-cta {
+        margin-top: 14px;
+        padding-top: 12px;
+    }
+
+    .contact-cta .btn {
+        padding: 10px 14px;
+        font-size: 13.5px;
+    }
+
+    /* Map HUD Card */
+    .map-hud-card {
+        border-radius: 16px;
+    }
+
+    .hud-header {
+        padding: 10px 12px;
+        gap: 8px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hud-beacon-group {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .hud-live-tag {
+        font-size: 8.5px;
+    }
+
+    .hud-coords-mono {
+        font-size: 11px;
+    }
+
+    .hud-ctrl-btn {
+        padding: 4px 10px;
+        font-size: 10.5px;
+        align-self: flex-end;
+    }
+
+    .hud-map-viewport {
+        height: 240px;
+    }
+
+    .hud-compass-badge {
+        top: 8px;
+        right: 8px;
+        padding: 3px 8px;
+        font-size: 9.5px;
+    }
+
+    .hud-target-badge {
+        bottom: 8px;
+        left: 8px;
+        padding: 5px 8px;
+        gap: 6px;
+        max-width: calc(100% - 16px);
+    }
+
+    .target-pin {
+        font-size: 13px;
+    }
+
+    .target-info b {
+        font-size: 11px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 180px;
+    }
+
+    .target-info small {
+        font-size: 9px;
+    }
+
+    .hud-deck {
+        padding: 10px 12px;
+        gap: 8px;
+        flex-direction: column;
+    }
+
+    .hud-deck .btn {
+        width: 100%;
+        padding: 9px 12px;
+        font-size: 12.5px;
+        margin: 0;
+        justify-content: center;
+    }
+
+    .hud-telemetry-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .telemetry-item {
+        padding: 7px 12px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .telemetry-item:last-child {
+        border-bottom: none;
+    }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+        padding: 8px 13px;
+        font-size: 12px;
+        right: 12px;
+        bottom: max(12px, env(safe-area-inset-bottom, 0px));
+        gap: 6px;
+        box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
+    }
+
+    .wa-float svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    /* Footer */
+    .foot {
+        padding-block: 20px calc(20px + env(safe-area-inset-bottom, 0px));
+        gap: 12px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .foot-left {
+        text-align: center;
+        font-size: 12px;
+    }
+
+    .foot-motto {
+        font-size: 17px;
+    }
+
+    .foot-right {
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* Extra Small Screens (<= 400px) */
+@media (max-width: 400px) {
+    .brand-text b {
+        max-width: calc(100vw - 145px);
+        font-size: 12px;
+    }
+
+    .crest {
+        width: 32px;
+        height: 32px;
+    }
+
+    .crest svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .hero h1 {
+        font-size: 1.7rem;
+    }
+
+    .cta .btn {
+        width: 100%;
     }
 }
 
