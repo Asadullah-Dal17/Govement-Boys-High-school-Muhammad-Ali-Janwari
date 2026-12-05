@@ -3283,6 +3283,17 @@ footer {
     gap: 4px;
 }
 
+.foot-credit {
+    margin-top: 2px;
+    font-size: 13px;
+    color: rgba(243, 250, 240, 0.88);
+}
+
+.foot-credit strong {
+    color: var(--mango);
+    font-weight: 700;
+}
+
 .foot-right {
     display: flex;
     align-items: center;
