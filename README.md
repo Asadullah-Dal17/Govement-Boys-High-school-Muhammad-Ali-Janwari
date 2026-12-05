@@ -91,23 +91,19 @@ const SCHOOL = {
 
 ## 🚀 How to Publish to GitHub Pages
 
-1. **Push your code to GitHub**:
+1. **Push your code to GitHub (`master` branch)**:
    ```bash
-   git init
    git add .
-   git commit -m "Organize files and improve design for GBHS Muhammad Ali Janwari site"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo-name>.git
-   git push -u origin main
+   git commit -m "Update GBHS Muhammad Ali Janwari site"
+   git push -u origin master
    ```
 
-2. **Enable GitHub Pages**:
+2. **Enable GitHub Pages (GitHub Actions)**:
    - Go to your repository on GitHub.
    - Click **Settings** (top navigation tab).
    - In the left sidebar, click **Pages**.
-   - Under **Build and deployment > Source**, select **Deploy from a branch**.
-   - Under **Branch**, select `main` branch and `/ (root)` folder.
-   - Click **Save**.
+   - Under **Build and deployment > Source**, select **GitHub Actions** (matches `.github/workflows/static.yml`).
+   - Wait for the **Deploy static content to Pages** workflow in the **Actions** tab to complete.
 
 3. **Visit Your Live Website**:
    Your website will be live in 1–2 minutes at:
