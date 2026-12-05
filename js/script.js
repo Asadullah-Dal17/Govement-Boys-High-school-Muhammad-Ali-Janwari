@@ -248,6 +248,14 @@ document.addEventListener("DOMContentLoaded", () => {
     // 5. Render Gallery
     const gal = document.getElementById("gal");
     if (gal && SCHOOL.photos.length) {
+        const galIcons = [
+            `<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>`,
+            `<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>`,
+            `<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>`,
+            `<circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/>`,
+            `<path d="M9 3h6"/><path d="M10 3v5l-4.5 9A2 2 0 0 0 7.3 20h9.4a2 2 0 0 0 1.8-3L14 8V3"/>`,
+            `<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>`
+        ];
         gal.innerHTML = "";
         SCHOOL.photos.forEach((ph, idx) => {
             const fig = document.createElement("figure");
@@ -261,18 +269,16 @@ document.addEventListener("DOMContentLoaded", () => {
                         <svg class="ico zoom-ico" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
                     </figcaption>
                 `;
-                // Click to view in lightbox
                 fig.addEventListener("click", () => openLightbox(ph.src, ph.caption));
             } else {
+                const iconPath = galIcons[idx % galIcons.length];
                 fig.innerHTML = `
                     <div class="placeholder-box">
-                        <svg class="ico placeholder-ico" viewBox="0 0 24 24" aria-hidden="true">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                            <circle cx="8.5" cy="8.5" r="1.5"/>
-                            <polyline points="21 15 16 10 5 21"/>
-                        </svg>
+                        <span class="placeholder-badge">
+                            <svg class="ico placeholder-ico" viewBox="0 0 24 24" aria-hidden="true">${iconPath}</svg>
+                        </span>
                         <span class="placeholder-caption">${ph.caption}</span>
-                        <small class="placeholder-hint">Add photo in images/</small>
+                        <small class="placeholder-hint">Campus Archive · Photo Coming Soon</small>
                     </div>
                 `;
             }
@@ -363,6 +369,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 13. Active Navigation Highlight on Scroll
     initScrollSpy();
+
+    // 14. Subtle Scroll-Reveal Animations & Mobile Accordion Defaults
+    initScrollReveal();
+    initMobileAccordions();
 });
 
 // Helper: Copy text to clipboard with UI feedback
@@ -581,4 +591,42 @@ function initScrollSpy() {
 
     sections.forEach(s => observer.observe(s));
 }
+
+// Subtle Scroll-Reveal Animations
+function initScrollReveal() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
+
+    const targets = document.querySelectorAll(
+        ".tile, .construction-visual, .construction-card, .teacher-card, .stat-tile, .level, .step, .note-card, .dl-card, .msg, .staffing-analytics-card, .contact-card, .map-hud-card"
+    );
+
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.08,
+        rootMargin: "0px 0px -30px 0px"
+    });
+
+    targets.forEach((el, idx) => {
+        el.classList.add("reveal-item");
+        el.style.transitionDelay = `${(idx % 4) * 55}ms`;
+        observer.observe(el);
+    });
+}
+
+// Keep Admissions Checklist collapsed by default on compact mobile screens
+function initMobileAccordions() {
+    if (window.innerWidth <= 768) {
+        document.querySelectorAll(".docs-accordion").forEach(d => {
+            d.removeAttribute("open");
+        });
+    }
+}
+
 

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="GBHS Muhammad Ali Janwari Crest">
+  <defs>
+    <linearGradient id="crestBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#167A3B"/>
+      <stop offset="100%" stop-color="#0A3D1E"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Shield -->
+  <path d="M64 8 L112 24 V60 C112 91 89 112 64 120 C39 112 16 91 16 60 V24 Z" fill="url(#crestBg)" stroke="url(#goldGrad)" stroke-width="4"/>
+  <!-- Inner Gold Hairline -->
+  <path d="M64 15 L105 29 V60 C105 86 85 104 64 112 C43 104 23 86 23 60 V29 Z" fill="none" stroke="rgba(251,191,36,0.45)" stroke-width="1.5"/>
+  <!-- Rising Sun -->
+  <path d="M44 54 A20 20 0 0 1 84 54 Z" fill="url(#goldGrad)"/>
+  <g stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round">
+    <line x1="64" y1="26" x2="64" y2="31"/>
+    <line x1="45" y1="33" x2="49" y2="37"/>
+    <line x1="83" y1="33" x2="79" y2="37"/>
+    <line x1="36" y1="47" x2="41" y2="49"/>
+    <line x1="92" y1="47" x2="87" y2="49"/>
+  </g>
+  <!-- Open Book -->
+  <path d="M32 60 C44 56 56 59 64 66 C72 59 84 56 96 60 V86 C84 82 72 85 64 91 C56 85 44 82 32 86 Z" fill="#FFFFFF"/>
+  <path d="M64 66 V91" stroke="#0F5B2D" stroke-width="2.5" stroke-linecap="round"/>
+  <g stroke="#167A3B" stroke-width="1.8" stroke-linecap="round" opacity="0.65">
+    <line x1="39" y1="67" x2="56" y2="70"/>
+    <line x1="39" y1="74" x2="56" y2="77"/>
+    <line x1="89" y1="67" x2="72" y2="70"/>
+    <line x1="89" y1="74" x2="72" y2="77"/>
+  </g>
+  <!-- Laurel / Wheat Accent Base -->
+  <path d="M40 96 Q64 106 88 96" fill="none" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="64" cy="101" r="3" fill="#FBBF24"/>
+</svg>
+
