@@ -41,7 +41,7 @@ Visitors can copy the exact GPS coordinates or click **"Get Directions"** to nav
 
 All school information is managed in a single file: `js/script.js`. You do **not** need to touch `index.html` to update text, notices, or phone numbers.
 
-Open [js/script.js](file:///home/umar/Projects/school/school-site/js/script.js) and edit the `SCHOOL` object:
+Open [js/script.js](file:Projects/school/school-site/js/script.js) and edit the `SCHOOL` object:
 
 ```javascript
 const SCHOOL = {

@@ -34,7 +34,7 @@ const SCHOOL = {
         {
             tag: "New",
             type: "badge-new",
-            title: "Admissions Open for Grade 6 and Grade 9 (Matric)",
+            title: "Admissions Open for Grade 1 and Grade 9 (Matric)",
             text: "Free admissions are open for the upcoming session. Parents are requested to visit the school office with the required documents.",
             date: "Current Session"
         },
@@ -100,9 +100,9 @@ const SCHOOL = {
             cadre: "JEST",
             badge: "JEST Teacher",
             badgeClass: "cadre-jest",
-            subjects: "General Science & Mathematics",
+            subjects: "English, General Science & Mathematics",
             grade: "Secondary & Elementary",
-            initials: "AS",
+            initials: "ARS",
             photo: ""
         },
         {
@@ -111,7 +111,7 @@ const SCHOOL = {
             cadre: "JEST",
             badge: "JEST Teacher",
             badgeClass: "cadre-jest",
-            subjects: "English & Social Studies",
+            subjects: "English, Computer, Mathematics & Social Studies",
             grade: "Secondary & Elementary",
             initials: "AD",
             photo: ""
@@ -135,7 +135,7 @@ const SCHOOL = {
             badgeClass: "cadre-pst",
             subjects: "General Knowledge & Languages",
             grade: "Primary Section",
-            initials: "MS",
+            initials: "MHS",
             photo: ""
         },
         {
@@ -144,9 +144,54 @@ const SCHOOL = {
             cadre: "PST",
             badge: "PST Teacher",
             badgeClass: "cadre-pst",
-            subjects: "Language Arts & Islamiat",
+            subjects: "Language Arts, Mathematics & Islamiat",
             grade: "Primary Section",
             initials: "ZK",
+            photo: ""
+        }
+    ],
+
+    // Matric Toppers, Results & Student Achievements
+    // Replace or add entries below with real student names, marks, and photos (e.g. photo: "images/topper-1.jpg")
+    achievements: [
+        {
+            title: "Matric Pioneer Cohort",
+            category: "Grades 9–10 · BISE Board Prep",
+            badge: "Flagship Batch",
+            badgeClass: "ach-gold",
+            meta: "Science & Humanities Groups",
+            summary: "Our first village High School students preparing for Secondary School Certificate (Matric) examinations right here in Muhammad Ali Janwari.",
+            initials: "SSC",
+            photo: ""
+        },
+        {
+            title: "Middle Section Merit Roll",
+            category: "Grades 6–8 · Annual Exams",
+            badge: "Top Performers",
+            badgeClass: "ach-emerald",
+            meta: "Elementary Annual Results",
+            summary: "Honoring top position holders in General Science, Mathematics, English, and Sindhi across middle classes.",
+            initials: "6–8",
+            photo: ""
+        },
+        {
+            title: "Primary Section Achievers",
+            category: "Grades 1–5 · Foundation",
+            badge: "Merit List",
+            badgeClass: "ach-emerald",
+            meta: "Early Literacy & Numeracy",
+            summary: "Celebrating young learners achieving top marks in reading, writing, arithmetic, and 100% attendance.",
+            initials: "1–5",
+            photo: ""
+        },
+        {
+            title: "Co-Curricular & Sports Stars",
+            category: "Campus Activities & Events",
+            badge: "All-Rounders",
+            badgeClass: "ach-blue",
+            meta: "Speeches, Science & Athletics",
+            summary: "Recognizing students excelling in morning assembly speeches, science demonstrations, and annual sports competitions.",
+            initials: "★",
             photo: ""
         }
     ]
@@ -156,7 +201,7 @@ const SCHOOL = {
 document.addEventListener("DOMContentLoaded", () => {
     // 1. Data Binding for static placeholders
     document.title = SCHOOL.name + " - Sindh Education";
-    
+
     document.querySelectorAll("[data-bind]").forEach(el => {
         const key = el.getAttribute("data-bind");
         if (SCHOOL[key]) {
@@ -167,7 +212,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 2. Map and Location Links Setup
     const coords = `${SCHOOL.lat},${SCHOOL.lng}`;
     const displayCoords = `${SCHOOL.lat.toFixed(6)}, ${SCHOOL.lng.toFixed(6)}`;
-    
+
     // Display coordinates in contact section
     const coordEl = document.getElementById("coordsDisplay");
     if (coordEl) coordEl.textContent = displayCoords;
@@ -260,7 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
         SCHOOL.photos.forEach((ph, idx) => {
             const fig = document.createElement("figure");
             fig.className = `shot ${ph.src ? "has" : "placeholder"} ${idx === 0 ? "featured" : ""}`;
-            
+
             if (ph.src) {
                 fig.innerHTML = `
                     <img src="${ph.src}" alt="${ph.caption}" loading="lazy">
@@ -310,10 +355,13 @@ document.addEventListener("DOMContentLoaded", () => {
     renderFaculty("ALL");
     initFacultyFilters();
 
-    // 8. Mobile Navigation Toggle
+    // 8. Render Student Results & Honor Roll
+    renderAchievements();
+
+    // 9. Mobile Navigation Toggle
     const menuBtn = document.getElementById("menuBtn");
     const navLinks = document.getElementById("links");
-    
+
     if (menuBtn && navLinks) {
         menuBtn.addEventListener("click", () => {
             const isOpen = navLinks.classList.toggle("open");
@@ -459,8 +507,8 @@ function renderFaculty(filter = "ALL") {
     if (!grid || !SCHOOL.faculty) return;
 
     grid.innerHTML = "";
-    const list = filter === "ALL" 
-        ? SCHOOL.faculty 
+    const list = filter === "ALL"
+        ? SCHOOL.faculty
         : SCHOOL.faculty.filter(t => t.cadre === filter);
 
     list.forEach(t => {
@@ -503,6 +551,37 @@ function initFacultyFilters() {
     });
 }
 
+// Student Results & Honor Roll Rendering
+function renderAchievements() {
+    const grid = document.getElementById("honorRoll");
+    if (!grid || !SCHOOL.achievements) return;
+
+    grid.innerHTML = "";
+    SCHOOL.achievements.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "honor-card";
+        card.innerHTML = `
+            <div class="honor-top">
+                <div class="honor-avatar">
+                    ${item.photo ? `<img src="${item.photo}" alt="${item.title}" loading="lazy">` : `<span class="honor-initials">${item.initials}</span>`}
+                </div>
+                <span class="honor-badge ${item.badgeClass || 'ach-emerald'}">${item.badge}</span>
+            </div>
+            <h3 class="honor-title">${item.title}</h3>
+            <p class="honor-category">${item.category}</p>
+            <p class="honor-summary">${item.summary}</p>
+            <div class="honor-footer">
+                <span>${item.meta}</span>
+                <span class="honor-seal">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                    <span>Merit Record</span>
+                </span>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
 // High-Tech Map HUD Controls (Satellite View & Share Location)
 function initMapHud(coords) {
     const mapFrame = document.getElementById("mapFrame");
@@ -515,7 +594,7 @@ function initMapHud(coords) {
             const mode = isSatellite ? "&t=k" : "";
             mapFrame.src = `https://www.google.com/maps?q=${coords}${mode}&z=16&output=embed`;
             viewToggleBtn.classList.toggle("active", isSatellite);
-            viewToggleBtn.innerHTML = isSatellite 
+            viewToggleBtn.innerHTML = isSatellite
                 ? `<svg class="ico" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg><span>Roadmap View</span>`
                 : `<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Satellite View</span>`;
         });
@@ -538,7 +617,7 @@ function initThemeToggle() {
     // Check saved theme or system preference
     const savedTheme = localStorage.getItem("ghs_theme");
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    
+
     if (savedTheme) {
         document.documentElement.setAttribute("data-theme", savedTheme);
         updateThemeBtn(themeBtn, savedTheme);
@@ -598,7 +677,7 @@ function initScrollReveal() {
     if (!("IntersectionObserver" in window)) return;
 
     const targets = document.querySelectorAll(
-        ".tile, .construction-visual, .construction-card, .teacher-card, .stat-tile, .level, .step, .note-card, .dl-card, .msg, .staffing-analytics-card, .contact-card, .map-hud-card"
+        ".tile, .construction-visual, .construction-card, .teacher-card, .stat-tile, .level, .ach-highlight-card, .honor-card, .step, .note-card, .dl-card, .msg, .staffing-analytics-card, .contact-card, .map-hud-card"
     );
 
     const observer = new IntersectionObserver((entries, obs) => {
